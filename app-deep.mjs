@@ -709,8 +709,414 @@ const FIGS = {
   deepswe: { src: "./assets/deepswe.webp", alt: "DeepSWE chart: score against cost per task. Replit Agent at about 72% and $2.11; Astra points from low to max; sidekick lower left.", w: 1346, h: 738, caption: "The article\u2019s DeepSWE chart." },
   tbench: { src: "./assets/tbench.webp", alt: "Terminal-Bench 4.0 chart: score against cost per task. Replit Agent at about 49% and $2.53; Astra points from low to max; sidekick lower left.", w: 1346, h: 772, caption: "The article\u2019s Terminal-Bench 4.0 chart." }
 };
+const HERO_CSS = `
+.fm,.fm-fabwrap{--onacc:#10140a}
+html[data-fm-theme="light"] .fm,html[data-fm-theme="light"] .fm-fabwrap{--bg:#f3f5f9;--elev:#ffffff;--soft:#e8ecf3;--line:#c8d0dd;--text:#0d121a;--muted:#364152;--dim:#516076;--acc:#3a5700;--accs:rgba(58,87,0,.11);--onacc:#ffffff;color-scheme:light}
+html[data-fm-theme="light"],html[data-fm-theme="light"] body{background:#f3f5f9;color-scheme:light}
+html[data-fm-theme="light"] .fm{color-scheme:light}
+.fm .mx{container:mx/inline-size;display:block;max-width:1040px;margin:0 auto;padding:0 20px 8px}
+:where(.fm .mx) [data-grok-own-margin-top]{margin-top:0 !important}
+.fm .mx-vh{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.fm .mx-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.fm .mx-kick{margin:0;font-family:var(--mono);font-size:12px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:var(--dim) !important}
+.fm .mx-kick .lg{display:inline}
+.fm .mx-kick b{color:var(--acc) !important;font-weight:600}
+.fm .mx-sws{display:flex;flex-wrap:wrap;gap:8px}
+.fm .mx-seg{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--dim);border-radius:999px;background:var(--elev)}
+.fm .mx-seg > a,.fm .mx-seg > button,.fm .mx-seg > span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:0 !important;background:transparent !important;font:inherit;font-size:14px;font-weight:550;line-height:1;color:var(--muted) !important;text-decoration:none !important;cursor:pointer;white-space:nowrap}
+.fm .mx-seg > button[aria-pressed="true"],.fm .mx-seg > span[aria-current]{background:var(--acc) !important;color:var(--onacc) !important;font-weight:650;cursor:default}
+.fm .mx-seg > a:hover,.fm .mx-seg > button:hover{color:var(--text) !important}
+.fm .mx-seg > button[aria-pressed="true"]:hover{color:var(--onacc) !important}
+.fm .mx-hero{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.3fr);gap:20px 36px;align-items:center;padding:30px 0 26px}
+.fm .mx-title{display:grid;align-content:center;justify-items:start;min-width:0}
+.fm .mx-h1{font-size:clamp(52px,8.4cqi,98px);line-height:.95;letter-spacing:-.035em;font-weight:620;text-wrap:balance;margin:0}
+.fm .mx-dek{font-family:var(--serif);font-size:clamp(18px,2.4cqi,22px);line-height:1.45;color:var(--muted) !important;margin:22px 0 0 !important;max-width:33ch}
+.fm .mx-go{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:24px;padding:0 20px;border-radius:999px;background:var(--acc) !important;color:var(--onacc) !important;font-size:15px;font-weight:650;text-decoration:none !important}
+.fm .mx-go:hover{filter:brightness(1.08)}
+.fm .mx-map{position:relative;min-width:0}
+.fm .mx-stage{position:relative;aspect-ratio:100/66;border:1px solid var(--line);border-radius:22px;overflow:hidden;background-color:var(--elev);background-image:radial-gradient(var(--line) 1px,transparent 1.3px);background-size:20px 20px;background-position:10px 10px;touch-action:manipulation}
+.fm .mx-edges{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.fm .mx-edges.p{display:none}
+.fm .mx-edges path{fill:none;stroke:var(--dim);stroke-width:1.4;stroke-dasharray:3 5;vector-effect:non-scaling-stroke;opacity:.7}
+.fm .mx-gate{position:absolute;pointer-events:none}
+.fm .mx-gate i{position:absolute;display:block;background:var(--dim);border-radius:6px}
+.fm .mx-gate.l{left:15%;top:0;bottom:0;width:0}
+.fm .mx-gate.l i{left:-4px;width:8px}
+.fm .mx-gate.l i.a{top:14%;height:29%}
+.fm .mx-gate.l i.b{top:57%;height:29%}
+.fm .mx-gate.p{display:none;left:0;right:0;top:17%;height:0}
+.fm .mx-gate.p i{top:-4px;height:8px}
+.fm .mx-gate.p i.a{left:7%;width:37%}
+.fm .mx-gate.p i.b{left:56%;width:37%}
+.fm .mx-gate .beam{position:absolute;display:block;background:var(--acc);border-radius:2px;opacity:.9;box-shadow:0 0 14px 2px var(--accs)}
+.fm .mx-gate.l .beam{left:-1px;width:2px;top:43%;height:14%}
+.fm .mx-gate.p .beam{top:-1px;height:2px;left:44%;width:12%}
+.fm .mx-gl{position:absolute;margin:0;font-family:var(--mono);font-size:11px;line-height:1.35;letter-spacing:.06em;text-transform:uppercase;color:var(--dim) !important;pointer-events:none}
+.fm .mx-gl.l{left:15%;top:3%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.fm .mx-gl.p{display:none;left:50%;top:5%;transform:translateX(-50%);white-space:nowrap}
+.fm .mx-n{--x:var(--lx);--y:var(--ly);--ax:var(--sx);--ay:var(--sy);--gx:15;--gy:calc(50 + var(--jy));position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);display:block;border-radius:50%;text-decoration:none !important;-webkit-tap-highlight-color:transparent;z-index:2}
+.fm .mx-n::after{content:"";position:absolute;inset:min(0px,calc((var(--d) - 44px)/2) - 4px);border-radius:50%}
+.fm .mx-nd{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:var(--bg);border:1.5px solid var(--dim);font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--text) !important;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.fm .mx-n.pin .mx-nd{border-color:var(--acc);box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--acc)}
+.fm .mx-n.on .mx-nd,.fm .mx-n:hover .mx-nd{background:var(--acc);border-color:var(--acc);color:var(--onacc) !important;transform:scale(1.08)}
+.fm .mx-n:focus-visible{outline:none !important}
+.fm .mx-n:focus-visible .mx-nd{outline:3px solid var(--text);outline-offset:5px}
+.fm .mx-pb{position:absolute;right:-9px;top:-9px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--onacc) !important;font-family:var(--mono);font-size:11px;font-weight:700;line-height:1;z-index:1;border:2px solid var(--bg);box-sizing:content-box;margin:-2px}
+.fm .mx-card{position:absolute;z-index:5;width:264px;display:grid;gap:3px;padding:12px 14px 6px;background:var(--soft);border:1px solid var(--dim);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.5);visibility:hidden;opacity:0;transition:opacity .16s ease}
+.fm .mx-card.in{visibility:visible;opacity:1}
+.fm .mx-ck{font-family:var(--mono);font-size:11.5px;line-height:1.4;letter-spacing:.05em;text-transform:uppercase;color:var(--dim) !important}
+.fm .mx-ct{font-family:var(--serif);font-size:19px;line-height:1.2;font-weight:600;color:var(--text) !important}
+.fm .mx-cp{margin:4px 0 0 !important;font-size:14px;line-height:1.45;color:var(--muted) !important}
+.fm .mx-cp b{color:var(--text) !important;font-weight:600}
+.fm .mx-cl{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:650;color:var(--text) !important;text-decoration:none !important;border-bottom:2px solid var(--acc)}
+.fm .mx-card.in .mx-idle{display:none}
+.fm .mx-idle{margin:0;font-size:14px;line-height:1.45;color:var(--dim) !important;padding-bottom:6px}
+.fm .mx-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 2px 0;font-family:var(--mono);font-size:11.5px;line-height:1.4;letter-spacing:.03em;color:var(--dim) !important}
+.fm .mx-key span{display:inline-flex;align-items:center;gap:7px}
+.fm .mx-key i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--dim)}
+.fm .mx-key i.r{border-color:var(--acc);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--acc);width:10px;height:10px;margin:0 2px}
+.fm .mx-key i.s{width:18px;height:0;border:0;border-top:2px dotted var(--dim);border-radius:0}
+.fm .mx-key .t{display:inline}
+.fm .mx-tldr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.5fr);gap:18px 32px;padding:22px 24px 24px;background:var(--elev);border:1px solid var(--line);border-radius:18px}
+.fm .mx-tl-h{display:grid;gap:8px;align-content:start;justify-items:start}
+.fm .mx-tldr h2{margin:0;font-size:28px;line-height:1.1;font-weight:620}
+.fm .mx-tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;padding:3px 8px;border-radius:6px;border:1px dashed var(--dim);color:var(--muted) !important}
+.fm .mx-tl-s{margin:0;font-size:14px;line-height:1.45;color:var(--dim) !important;max-width:26ch}
+.fm .mx-tldr ol{list-style:none;margin:0 !important;padding:0 !important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.fm .mx-tldr li::marker{content:""}
+.fm .mx-tldr li::before,.fm .mx-stage li::before{content:none !important;display:none !important}
+.fm .mx-tldr li{list-style:none !important;display:grid;grid-template-rows:auto 1fr auto;gap:10px;align-content:start;border-top:2px solid var(--line);padding-top:14px;margin:0 !important;transition:border-color .2s ease}
+.fm .mx-tldr li.on{border-top-color:var(--acc)}
+.fm .mx-tn{font-family:var(--mono);font-weight:700;font-size:13px;width:28px;height:28px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;color:var(--text) !important;background:var(--bg);font-style:normal}
+.fm .mx-tldr li.on .mx-tn{background:var(--acc);color:var(--onacc) !important}
+.fm .mx-tldr li p{margin:0;font-size:16px;line-height:1.5;color:var(--text) !important}
+.fm .mx-tldr li a{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--text) !important;text-decoration:none !important;border-bottom:2px solid var(--acc);align-self:end}
+.fm .mx-sheet{margin-top:28px;border-top:2px solid var(--text);padding-top:10px}
+.fm .mx-sheet h2{margin:0 0 4px !important;font-family:var(--mono);font-size:12px;line-height:1.3;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted) !important}
+.fm .mx-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 0 -18px !important;overflow:hidden}
+.fm .mx-dl.m{grid-template-columns:minmax(0,1.6fr) minmax(0,1.3fr) repeat(4,minmax(0,.9fr))}
+.fm .mx-dl > div{padding:12px 18px 14px;box-shadow:-1px 0 0 var(--line);display:grid;gap:2px;align-content:start;min-width:0}
+.fm .mx-dl dt{font-size:13px;line-height:1.35;color:var(--dim) !important}
+.fm .mx-dl dd{margin:0;font-size:15px;line-height:1.4;color:var(--text) !important;overflow-wrap:anywhere}
+.fm .mx-dl dd b{display:block;font-family:var(--serif);font-size:36px;line-height:1.05;font-weight:560;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fm .mx-dl dd b i{font-style:normal;font-size:16px;font-weight:500;letter-spacing:0;font-family:var(--sans);color:var(--dim) !important}
+.fm .mx-dl dd small .sm{display:none}
+.fm .mx-dl dd small{display:block;font-size:13px;line-height:1.4;color:var(--dim) !important;margin-top:3px}
+.fm .mx-dl dd a{color:var(--text) !important;text-underline-offset:3px;text-decoration-thickness:1px}
+.fm .mx-add{margin-top:10px;background:var(--soft);border:1px dashed var(--dim);border-radius:14px;padding:12px 6px 4px;overflow:hidden}
+.fm .mx-add h2{margin:0 0 0 18px !important}
+.fm .mx-add .mx-dl{margin-left:0 !important}
+.fm .mx-add .mx-dl > div{box-shadow:-1px 0 0 var(--line)}
+.fm .mx-add .mx-dl > div:first-child{box-shadow:none}
+.fm .mx-cover{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);margin-top:22px;height:clamp(84px,17cqi,176px);background:#16181d}
+.fm .mx-cover > div{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
+.fm .mx-ccap{margin:8px 0 0 !important;font-size:13px;line-height:1.45;color:var(--muted) !important}
+.fm .mx-read{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;border-top:1px solid var(--line);padding-top:16px;position:relative}
+.fm .mx-read h2{margin:0;font-size:17px;line-height:1.3;font-weight:650}
+.fm .mx-read p{margin:0;font-size:15.5px;line-height:1.55;color:var(--muted) !important;max-width:68ch}
+.fm .mx-read p b{color:var(--text) !important}
+@media (prefers-reduced-motion:no-preference){
+  .fm .mx-n{animation:mxDrift 1.5s cubic-bezier(.22,.7,.2,1) both;animation-delay:calc(var(--i)*65ms + 220ms + var(--skip,0ms))}
+  .fm .mx-edges path{animation:mxFade .7s ease both;animation-delay:calc(1700ms + var(--skip,0ms))}
+  .fm .mx-gate .beam{animation:mxBeam 1.9s ease both;animation-delay:var(--skip,0ms)}
+  .fm .mx-pb{animation:mxPop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(1700ms + var(--skip,0ms))}
+}
+@keyframes mxDrift{0%{left:calc(var(--ax)*1%);top:calc(var(--ay)*1%);opacity:0}12%{opacity:1}45%{left:calc(var(--gx)*1%);top:calc(var(--gy)*1%)}100%{left:calc(var(--x)*1%);top:calc(var(--y)*1%);opacity:1}}
+@keyframes mxFade{from{opacity:0}to{opacity:.7}}
+@keyframes mxBeam{0%{opacity:0}20%{opacity:1}100%{opacity:.5}}
+@keyframes mxPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@container mx (max-width:859px){
+  .fm .mx-hero{grid-template-columns:minmax(0,1fr);padding:22px 0 22px}
+  .fm .mx-h1{font-size:clamp(52px,11cqi,92px)}
+  .fm .mx-dek{max-width:40ch}
+  .fm .mx-tldr{grid-template-columns:minmax(0,1fr)}
+  .fm .mx-dl.m{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fm .mx-dl.m .s,.fm .mx-dl.m .a{grid-column:span 2}
+  .fm .mx-dl.m .r{grid-column:span 2}
+}
+@container mx (max-width:599px){
+  .fm .mx-tldr{padding:16px 16px 6px;gap:6px}
+  .fm .mx-tl-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+  .fm .mx-tldr h2{font-size:24px}
+  .fm .mx-tl-s{display:none}
+  .fm .mx-tldr ol{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:86%;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -16px !important;padding:2px 16px 12px !important;scroll-padding:0 16px;scrollbar-width:none}
+  .fm .mx-tldr ol::-webkit-scrollbar{display:none}
+  .fm .mx-tldr li{scroll-snap-align:start;grid-template-rows:auto 1fr auto;gap:6px;padding:12px 14px 4px;border:1px solid var(--line);border-top:2px solid var(--line);border-radius:14px;background:var(--bg)}
+  .fm .mx-tldr li.on{border-color:var(--acc)}
+  .fm .mx-tldr li p{font-size:15.5px;line-height:1.42}
+  .fm .mx-tldr li a{min-height:44px;font-size:13.5px;align-self:end}
+  .fm .mx-sheet{margin-top:16px;padding-top:8px}
+  .fm .mx-sheet h2{margin-bottom:0 !important}
+  .fm .mx-dl,.fm .mx-dl.m{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fm .mx-dl.m .r,.fm .mx-dl.m .a,.fm .mx-dl.m .s{grid-column:span 1}
+  .fm .mx-dl.m .s,.fm .mx-dl.m .a{grid-column:span 2}
+  .fm .mx-dl > div{padding:7px 14px 7px;gap:0}
+  .fm .mx-dl dd b{display:inline;font-size:22px;margin-right:6px}
+  .fm .mx-dl dd b i{font-size:14px}
+  .fm .mx-dl dd{font-size:14px;line-height:1.35}
+  .fm .mx-dl dt{font-size:12.5px;line-height:1.3}
+  .fm .mx-dl dd small{display:inline;font-size:12.5px;margin-top:0}
+  .fm .mx-dl dd small .lg{display:none}
+  .fm .mx-dl dd small .sm{display:inline}
+  .fm .mx-dl.m .a dd small{display:block;margin-top:2px}
+  .fm .mx-dl.m .a dd small .lg{display:inline}
+  .fm .mx-dl.m .s dd small{display:inline;margin-left:6px}
+  .fm .mx-add{margin-top:8px;padding:8px 4px 0}
+  .fm .mx-add h2{margin-bottom:2px !important}
+  .fm .mx-add .mx-dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fm .mx-add .mx-dl > div{padding:4px 10px 8px}
+  .fm .mx-add .mx-dl dd b{display:block;font-size:22px}
+  .fm .mx-add .mx-dl dd small{display:block}
+  .fm .mx-add .mx-dl dd small .sm{display:inline}
+  .fm .mx-read{margin-top:14px;padding-top:12px}
+  .fm .mx-read p{font-size:15px;line-height:1.5}
+
+  .fm .mx-bar{gap:8px 12px;padding:10px 0}
+  .fm .mx-kick{font-size:11.5px}
+  .fm .mx-kick .lg{display:none}
+  .fm .mx-hero{gap:12px;padding:14px 0 18px}
+  .fm .mx-title{gap:0}
+  .fm .mx-h1{font-size:clamp(44px,13.5cqi,64px)}
+  .fm .mx-dek{margin-top:12px !important;font-size:17px;line-height:1.4}
+  .fm .mx-go{display:none}
+  .fm .mx-stage{aspect-ratio:100/84}
+  .fm .mx-edges.l,.fm .mx-gate.l,.fm .mx-gl.l{display:none}
+  .fm .mx-edges.p,.fm .mx-gate.p,.fm .mx-gl.p{display:block}
+  .fm .mx-n{--x:var(--px);--y:var(--py);--ax:var(--tx);--ay:var(--ty);--gx:calc(50 + var(--jy));--gy:17}
+  .fm .mx-card{position:static;width:auto;margin-top:8px;min-height:86px;align-content:start;visibility:visible;opacity:1;box-shadow:none;padding:10px 14px 4px}
+  .fm .mx-card:not(.in){padding-bottom:10px}
+  .fm .mx-card:not(.in) .mx-ck,.fm .mx-card:not(.in) .mx-ct,.fm .mx-card:not(.in) .mx-cl{display:none}
+  .fm .mx-card.in .mx-idle{display:none}
+  .fm .mx-cl{min-height:40px}
+  .fm .mx-card .mx-cp{display:none}
+  .fm .mx-key{margin-top:8px;gap:2px 12px;font-size:10.5px;letter-spacing:0}
+  .fm .mx-key .t{display:none}
+  .fm .mx-cover,.fm .mx-ccap{display:none}
+}
+@container mx (max-width:419px){.fm .mx-bar{padding:10px 0}.fm .mx-seg > a,.fm .mx-seg > button,.fm .mx-seg > span{padding:0 11px}}
+@media (hover:hover){.fm .mx-idle .tap{display:none}}
+@media (hover:none){.fm .mx-idle .hov{display:none}}
+html[data-fm-theme="light"] .fm .mx-card{box-shadow:0 12px 30px rgba(13,18,26,.18)}
+html[data-fm-theme="light"] .fm .fm-chip[aria-pressed="true"],html[data-fm-theme="light"] .fm .fm-btnlink.is-acc{color:#fff !important}
+html[data-fm-theme="light"] .fm .fm-pop,html[data-fm-theme="light"] .fm-fab,html[data-fm-theme="light"] .fm-sheet{background:#fff !important;border-color:#c8d0dd !important;box-shadow:0 12px 30px rgba(13,18,26,.16)}
+html[data-fm-theme="light"] .fm .fm-flag{border-color:#d4b24f;background:#fff7e0}
+html[data-fm-theme="light"] .fm .fm-flag b{color:#6a4b00 !important}
+/* light theme: the diagrams draw with fixed colours, so map each one to the theme */
+html[data-fm-theme="light"] .fm [fill="#181d27"]{fill:var(--soft)}
+html[data-fm-theme="light"] .fm [fill="#eceff4"]{fill:var(--text)}
+html[data-fm-theme="light"] .fm [fill="#949eb0"]{fill:var(--dim)}
+html[data-fm-theme="light"] .fm [fill="#b6bfcd"]{fill:var(--muted)}
+html[data-fm-theme="light"] .fm [fill="#c5f25c"]{fill:var(--acc)}
+html[data-fm-theme="light"] .fm [fill="#0b0d12"]{fill:var(--bg)}
+html[data-fm-theme="light"] .fm [fill="rgba(197,242,92,.09)"]{fill:var(--accs)}
+html[data-fm-theme="light"] .fm [stroke="#283041"]{stroke:var(--line)}
+html[data-fm-theme="light"] .fm [stroke="#949eb0"]{stroke:var(--dim)}
+html[data-fm-theme="light"] .fm [stroke="#c5f25c"]{stroke:var(--acc)}
+html[data-fm-theme="light"] .fm [stroke="#b6bfcd"]{stroke:var(--muted)}
+html[data-fm-theme="light"] .fm [stroke="#eceff4"]{stroke:var(--text)}
+html[data-fm-theme="light"] .fm [style^="color: rgb(236, 239, 244)"],html[data-fm-theme="light"] .fm [style*=" color: rgb(236, 239, 244)"]{color:var(--text) !important}
+html[data-fm-theme="light"] .fm [style^="color: rgb(148, 158, 176)"],html[data-fm-theme="light"] .fm [style*=" color: rgb(148, 158, 176)"]{color:var(--dim) !important}
+html[data-fm-theme="light"] .fm [style^="color: rgb(182, 191, 205)"],html[data-fm-theme="light"] .fm [style*=" color: rgb(182, 191, 205)"]{color:var(--muted) !important}
+html[data-fm-theme="light"] .fm [style^="color: rgb(197, 242, 92)"],html[data-fm-theme="light"] .fm [style*=" color: rgb(197, 242, 92)"]{color:var(--acc) !important}
+html[data-fm-theme="light"] .fm [style*="background-color: rgb(24, 29, 39)"]{background-color:var(--soft) !important}
+html[data-fm-theme="light"] .fm [style*="background-color: rgb(11, 13, 18)"]{background-color:var(--bg) !important}
+html[data-fm-theme="light"] .fm [style*="background-color: rgb(40, 48, 65)"]{background-color:var(--line) !important}
+html[data-fm-theme="light"] .fm [style*="background-color: rgb(236, 239, 244)"]{background-color:var(--text) !important}
+html[data-fm-theme="light"] .fm [style*="background-color: rgb(182, 191, 205)"]{background-color:var(--muted) !important}
+html[data-fm-theme="light"] .fm [style*="background-color: rgb(197, 242, 92)"]{background-color:var(--acc) !important}
+html[data-fm-theme="light"] .fm [style*="background-color: rgba(197, 242, 92, 0.1)"]{background-color:var(--accs) !important}
+html[data-fm-theme="light"] .fm [style*="border-top-color: rgb(40, 48, 65)"]{border-color:var(--line) !important}
+html[data-fm-theme="light"] .fm [style*="border-top-color: rgb(197, 242, 92)"]{border-color:var(--acc) !important}
+html[data-fm-theme="light"] .fm [style*="border-bottom-color: rgb(24, 29, 39)"]{border-bottom-color:var(--soft) !important}
+html[data-fm-theme="light"] .fm [style*="background: rgb(24, 29, 39)"]{background-color:var(--soft) !important}
+html[data-fm-theme="light"] .fm [style*="background: rgb(11, 13, 18)"]{background-color:var(--bg) !important}
+html[data-fm-theme="light"] .fm [style*="background: rgb(40, 48, 65)"]{background-color:var(--line) !important}
+html[data-fm-theme="light"] .fm [style*="background: rgb(236, 239, 244)"]{background-color:var(--text) !important}
+html[data-fm-theme="light"] .fm [style*="background: rgb(182, 191, 205)"]{background-color:var(--muted) !important}
+html[data-fm-theme="light"] .fm [style*="background: rgb(197, 242, 92)"]{background-color:var(--acc) !important}
+html[data-fm-theme="light"] .fm [style*="background: rgba(197, 242, 92, 0.1)"]{background-color:var(--accs) !important}
+html[data-fm-theme="light"] .fm [style*="border: 1px solid rgb(40, 48, 65)"]{border-color:var(--line) !important}
+html[data-fm-theme="light"] .fm [style*="border: 1px solid rgb(197, 242, 92)"]{border-color:var(--acc) !important}
+html[data-fm-theme="light"] .fm [style*="border-bottom: 1px solid rgb(24, 29, 39)"]{border-bottom-color:var(--soft) !important}
+`;
+const MX_WORDS = [210, 253, 511, 398, 480, 678, 439, 351, 383, 184, 296, 1634];
+const MX_WPM = 230;
+const MX_BODY_WORDS = MX_WORDS.slice(0, 11).reduce((a, b) => a + b, 0);
+const MX_READ_MIN = Math.round(MX_BODY_WORDS / MX_WPM);
+const MX_L = [[27, 52], [32.5, 75], [40, 58], [45.8, 41], [51.5, 24], [57.5, 41], [63.5, 59], [69.5, 76], [75.5, 60], [81.5, 41], [88, 24], [94, 40]];
+const MX_P = [[15, 36], [38.5, 40], [62, 36.5], [85.5, 40.5], [85.5, 61], [62, 58], [38.5, 62], [15, 57], [15, 82], [38.5, 86], [62, 81], [85.5, 85]];
+const MX_TLDR = [
+  { ch: 1, text: "A router picks a model once, before any work starts. Replit lets its strongest model choose instead, step by step." },
+  { ch: 5, text: "Left alone, GPT-6 Astra hands routine work to cheaper subagents: 20% of its turns go to a general worker, against 0.9% and 2.3% for the Fable models." },
+  { ch: 6, text: "On DeepSWE and Terminal-Bench 4.0, Replit Agent beats a one-worker sidekick by 11 and 16 points. No published Astra-alone result is both cheaper and higher-scoring." }
+];
+const MX_AUTHORS = ["Daniel Furman", "Jacky Zhao", "Vaibhav Kumar", "Ed Sioufi", "Michele Catasta"];
+const MX_KICK_PIN = (function() {
+  const m = {};
+  MX_TLDR.forEach((t, i) => {
+    m[t.ch] = i + 1;
+  });
+  return m;
+})();
+function mxDia(w) {
+  return Math.round(34 + 14 * Math.sqrt((w - Math.min.apply(null, MX_WORDS)) / (Math.max.apply(null, MX_WORDS) - Math.min.apply(null, MX_WORDS))));
+}
+function mxPath(pts) {
+  let d = "M" + pts[0][0] + " " + pts[0][1];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || pts[i + 1];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += " C" + c1x.toFixed(1) + " " + c1y.toFixed(1) + " " + c2x.toFixed(1) + " " + c2y.toFixed(1) + " " + p2[0] + " " + p2[1];
+  }
+  return d;
+}
+const MX_EDGE_L = mxPath([[15, 50]].concat(MX_L));
+const MX_EDGE_P = mxPath([[50, 17]].concat(MX_P));
+function mxMin(words) {
+  const m = words / MX_WPM;
+  return m < 1 ? "under 1 min" : "about " + Math.max(1, Math.round(m)) + " min";
+}
+function mxTheme() {
+  try {
+    return document.documentElement.getAttribute("data-fm-theme") === "light" ? "light" : "dark";
+  } catch (_e) {
+    return "dark";
+  }
+}
+function Masthead() {
+  const [theme, setTheme] = useState(mxTheme());
+  const [act, setAct] = useState(-1);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [skip, setSkip] = useState("");
+  const mapRef = useRef(null);
+  const cardRef = useRef(null);
+  const ptr = useRef("mouse");
+  useEffect(() => {
+    try {
+      if (document.getElementById("static-article") && performance.now() < 2600) setSkip("-" + Math.round(performance.now()) + "ms");
+    } catch (_e) {
+    }
+  }, []);
+  useEffect(() => {
+    try {
+      document.documentElement.setAttribute("data-fm-theme", theme);
+      window.localStorage.setItem("ftm-theme", theme);
+    } catch (_e) {
+    }
+  }, [theme]);
+  useEffect(() => {
+    if (act < 0) return;
+    try {
+      const map = mapRef.current, card = cardRef.current;
+      if (!map || !card) return;
+      const W = map.clientWidth, H = map.clientHeight;
+      const stageH = map.querySelector(".mx-stage") ? map.querySelector(".mx-stage").clientHeight : H;
+      const cw = card.offsetWidth, chh = card.offsetHeight;
+      const nx0 = MX_L[act][0] / 100 * W, ny0 = MX_L[act][1] / 100 * stageH;
+      const r = mxDia(MX_WORDS[act]) / 2 + 12;
+      const clampX = (v) => Math.max(8, Math.min(v, W - cw - 8));
+      const clampY = (v) => Math.max(8, Math.min(v, stageH - chh - 8));
+      const cands = [
+        [nx0 + r + 6, ny0 - chh / 2],
+        [nx0 - r - 6 - cw, ny0 - chh / 2],
+        [nx0 - cw / 2, ny0 + r + 6],
+        [nx0 - cw / 2, ny0 - r - 6 - chh]
+      ];
+      let best = [8, 8], bestScore = 1e9;
+      cands.forEach((c, ci) => {
+        const x = clampX(c[0]), y = clampY(c[1]);
+        let s = ci * 0.5;
+        if (Math.abs(x - c[0]) > 1) s += 3;
+        if (Math.abs(y - c[1]) > 1) s += 3;
+        MX_L.forEach((q, qi) => {
+          if (qi === act) return;
+          const qx = q[0] / 100 * W, qy = q[1] / 100 * stageH, qr = mxDia(MX_WORDS[qi]) / 2 + 6;
+          if (qx + qr > x && qx - qr < x + cw && qy + qr > y && qy - qr < y + chh) s += 10;
+        });
+        const gx = 0.15 * W;
+        if (gx > x && gx < x + cw) s += 2;
+        if (s < bestScore) {
+          bestScore = s;
+          best = [x, y];
+        }
+      });
+      setPos({ x: Math.round(best[0]), y: Math.round(best[1]) });
+    } catch (_e) {
+    }
+  }, [act]);
+  useEffect(() => {
+    if (act < 0) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setAct(-1);
+    };
+    const onPtr = (e) => {
+      const n = e.target;
+      if (mapRef.current && n && !mapRef.current.contains(n)) {
+        const tl = document.querySelector(".mx-tldr");
+        if (!(tl && tl.contains(n))) setAct(-1);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPtr);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPtr);
+    };
+  }, [act]);
+  const a = act >= 0 ? NAV[act] : null;
+  const pin = act >= 0 ? MX_KICK_PIN[act] : 0;
+  const nodeClick = (i) => (e) => {
+    e.preventDefault();
+    if (ptr.current === "touch" && act !== i) {
+      setAct(i);
+      return;
+    }
+    jumpTo(NAV[i].id);
+  };
+  const outStage = (e) => {
+    if (e.pointerType === "mouse") setAct(-1);
+  };
+  return /* @__PURE__ */ React.createElement("header", { className: "mx", style: skip ? { ["--skip"]: skip } : void 0 }, /* @__PURE__ */ React.createElement("div", { className: "mx-bar" }, /* @__PURE__ */ React.createElement("p", { className: "mx-kick" }, /* @__PURE__ */ React.createElement("b", null, "Deep learning wiki"), " \xB7 ", /* @__PURE__ */ React.createElement("span", { className: "lg" }, "of an article by "), "Replit Engineering", /* @__PURE__ */ React.createElement("span", { className: "lg" }, " \xB7 Harness design")), /* @__PURE__ */ React.createElement("div", { className: "mx-sws" }, /* @__PURE__ */ React.createElement("nav", { className: "mx-seg", "aria-label": "Edition" }, /* @__PURE__ */ React.createElement("span", { "aria-current": "page" }, "Deep"), /* @__PURE__ */ React.createElement("a", { href: OTHER_URL, target: "_blank", rel: "noopener noreferrer" }, "Lite \xB7 12 min")), /* @__PURE__ */ React.createElement("div", { className: "mx-seg", role: "group", "aria-label": "Colour theme" }, /* @__PURE__ */ React.createElement("button", { type: "button", "aria-pressed": theme === "dark", onClick: () => setTheme("dark") }, "Dark"), /* @__PURE__ */ React.createElement("button", { type: "button", "aria-pressed": theme === "light", onClick: () => setTheme("light") }, "Light")))), /* @__PURE__ */ React.createElement("div", { className: "mx-hero" }, /* @__PURE__ */ React.createElement("div", { className: "mx-title" }, /* @__PURE__ */ React.createElement("h1", { className: "mx-h1" }, "Free the models"), /* @__PURE__ */ React.createElement("p", { className: "mx-dek" }, "Why Replit stopped letting a router or a rigid harness choose for the AI, and let its strongest model decide how hard to think, when to hand off, and to whom."), /* @__PURE__ */ React.createElement("a", { className: "mx-go", href: "#big-idea", onClick: onJump("big-idea") }, "Start with chapter 01 ", /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2193"))), /* @__PURE__ */ React.createElement("div", { className: "mx-map", ref: mapRef, onPointerLeave: outStage }, /* @__PURE__ */ React.createElement("div", { className: "mx-stage", onPointerDown: (e) => {
+    ptr.current = e.pointerType === "touch" || e.pointerType === "pen" ? "touch" : "mouse";
+  } }, /* @__PURE__ */ React.createElement("svg", { className: "mx-edges l", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("path", { d: MX_EDGE_L })), /* @__PURE__ */ React.createElement("svg", { className: "mx-edges p", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("path", { d: MX_EDGE_P })), /* @__PURE__ */ React.createElement("div", { className: "mx-gate l", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("i", { className: "a" }), /* @__PURE__ */ React.createElement("i", { className: "b" }), /* @__PURE__ */ React.createElement("span", { className: "beam" })), /* @__PURE__ */ React.createElement("div", { className: "mx-gate p", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("i", { className: "a" }), /* @__PURE__ */ React.createElement("i", { className: "b" }), /* @__PURE__ */ React.createElement("span", { className: "beam" })), /* @__PURE__ */ React.createElement("p", { className: "mx-gl l", "aria-hidden": "true" }, "router", /* @__PURE__ */ React.createElement("br", null), "picks once"), /* @__PURE__ */ React.createElement("p", { className: "mx-gl p", "aria-hidden": "true" }, "router \xB7 picks once"), /* @__PURE__ */ React.createElement("nav", { "aria-label": "Chapters" }, /* @__PURE__ */ React.createElement("ol", { style: { listStyle: "none", margin: 0, padding: 0 } }, NAV.map((n, i) => {
+    const d = mxDia(MX_WORDS[i]);
+    const p = MX_KICK_PIN[i];
+    const style = {
+      ["--i"]: i,
+      ["--d"]: d + "px",
+      ["--lx"]: MX_L[i][0],
+      ["--ly"]: MX_L[i][1],
+      ["--px"]: MX_P[i][0],
+      ["--py"]: MX_P[i][1],
+      ["--sx"]: 5 + i % 3 * 2.4,
+      ["--sy"]: 41 + i % 4 * 5.4,
+      ["--tx"]: 41 + i % 4 * 6,
+      ["--ty"]: 5 + i % 3 * 3.2,
+      ["--jy"]: (i % 3 - 1) * 2.2
+    };
+    return /* @__PURE__ */ React.createElement("li", { key: n.id }, /* @__PURE__ */ React.createElement(
+      "a",
+      {
+        className: "mx-n" + (p ? " pin" : "") + (act === i ? " on" : ""),
+        href: "#" + n.id,
+        style,
+        onPointerEnter: (e) => {
+          if (e.pointerType === "mouse") setAct(i);
+        },
+        onFocus: () => setAct(i),
+        onClick: nodeClick(i)
+      },
+      /* @__PURE__ */ React.createElement("span", { className: "mx-nd", "aria-hidden": "true" }, String(i + 1).padStart(2, "0")),
+      p ? /* @__PURE__ */ React.createElement("span", { className: "mx-pb", "aria-hidden": "true" }, p) : null,
+      /* @__PURE__ */ React.createElement("span", { className: "mx-vh" }, "Chapter " + String(i + 1).padStart(2, "0") + ": " + n.label + (p ? ". TL;DR point " + p : ""))
+    ));
+  })))), /* @__PURE__ */ React.createElement("div", { ref: cardRef, className: "mx-card" + (a ? " in" : ""), style: { left: pos.x, top: pos.y }, "aria-live": "polite" }, /* @__PURE__ */ React.createElement("p", { className: "mx-idle" }, /* @__PURE__ */ React.createElement("span", { className: "hov" }, "Hover or focus a chapter to preview it."), /* @__PURE__ */ React.createElement("span", { className: "tap" }, "Tap a chapter to preview it.")), a ? /* @__PURE__ */ React.createElement(Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "mx-ck" }, (act < 11 ? "Chapter " + String(act + 1).padStart(2, "0") : "Reference") + " \xB7 about " + Math.round(MX_WORDS[act] / 10) * 10 + " words \xB7 " + mxMin(MX_WORDS[act])), /* @__PURE__ */ React.createElement("span", { className: "mx-ct" }, a.label), pin ? /* @__PURE__ */ React.createElement("p", { className: "mx-cp" }, /* @__PURE__ */ React.createElement("b", null, "TL;DR " + pin + ":"), " ", MX_TLDR[pin - 1].text) : null, /* @__PURE__ */ React.createElement("a", { className: "mx-cl", href: "#" + a.id, onClick: onJump(a.id) }, "Read ", act < 11 ? "chapter " + String(act + 1).padStart(2, "0") : "the glossary", " \u2192")) : null), /* @__PURE__ */ React.createElement("div", { className: "mx-key", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", null), "size = length"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "r" }), "TL;DR"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("i", { className: "s" }), "order")))), /* @__PURE__ */ React.createElement("section", { className: "mx-tldr", "aria-labelledby": "mx-tldr-h" }, /* @__PURE__ */ React.createElement("div", { className: "mx-tl-h" }, /* @__PURE__ */ React.createElement("h2", { id: "mx-tldr-h" }, "In short"), /* @__PURE__ */ React.createElement("span", { className: "mx-tag" }, "Added by this wiki"), /* @__PURE__ */ React.createElement("p", { className: "mx-tl-s" }, "Three points in plain words. Each one is pinned to its chapter on the map.")), /* @__PURE__ */ React.createElement("ol", null, MX_TLDR.map((t, i) => /* @__PURE__ */ React.createElement("li", { key: i, className: act === t.ch ? "on" : "", onPointerEnter: (e) => {
+    if (e.pointerType === "mouse") setAct(t.ch);
+  } }, /* @__PURE__ */ React.createElement("i", { className: "mx-tn" }, i + 1), /* @__PURE__ */ React.createElement("p", null, t.text), /* @__PURE__ */ React.createElement("a", { href: "#" + NAV[t.ch].id, onClick: onJump(NAV[t.ch].id) }, "Chapter " + String(t.ch + 1).padStart(2, "0") + " \xB7 " + NAV[t.ch].label + " \u2192"))))), /* @__PURE__ */ React.createElement("section", { className: "mx-sheet", "aria-labelledby": "mx-sheet-h" }, /* @__PURE__ */ React.createElement("h2", { id: "mx-sheet-h" }, "Technical sheet \xB7 from the article"), /* @__PURE__ */ React.createElement("dl", { className: "mx-dl m" }, /* @__PURE__ */ React.createElement("div", { className: "s" }, /* @__PURE__ */ React.createElement("dt", null, "Source"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("a", { href: ARTICLE, target: "_blank", rel: "noopener noreferrer" }, "Free the models: Harness design at the frontier"), /* @__PURE__ */ React.createElement("small", null, "Replit Engineering"))), /* @__PURE__ */ React.createElement("div", { className: "a" }, /* @__PURE__ */ React.createElement("dt", null, "Authors"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("b", null, MX_AUTHORS.length), /* @__PURE__ */ React.createElement("small", null, MX_AUTHORS.join(", ")))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Published"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("b", null, "29", /* @__PURE__ */ React.createElement("i", null, " Sep")), /* @__PURE__ */ React.createElement("small", null, "2026"))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Reading time"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("b", null, "\u2248" + MX_READ_MIN, /* @__PURE__ */ React.createElement("i", null, " min")), /* @__PURE__ */ React.createElement("small", null, /* @__PURE__ */ React.createElement("span", { className: "lg" }, "Estimate, chapters 01\u201311 at " + MX_WPM + " words a minute"), /* @__PURE__ */ React.createElement("span", { className: "sm" }, "estimate")))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Inside"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("b", null, NCH), /* @__PURE__ */ React.createElement("small", null, /* @__PURE__ */ React.createElement("span", { className: "lg" }, "chapters and a glossary, with 4 of the article\u2019s own figures"), /* @__PURE__ */ React.createElement("span", { className: "sm" }, "+ glossary")))), /* @__PURE__ */ React.createElement("div", { className: "r" }, /* @__PURE__ */ React.createElement("dt", null, "Sources"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("b", null, REFS.length), /* @__PURE__ */ React.createElement("small", null, /* @__PURE__ */ React.createElement("span", { className: "lg" }, "references, each opened and credited"), /* @__PURE__ */ React.createElement("span", { className: "sm" }, "references"))))), /* @__PURE__ */ React.createElement("div", { className: "mx-add" }, /* @__PURE__ */ React.createElement("h2", null, "Added by this wiki"), /* @__PURE__ */ React.createElement("dl", { className: "mx-dl" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Drawn diagrams"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("b", null, "6"), /* @__PURE__ */ React.createElement("small", null, /* @__PURE__ */ React.createElement("span", { className: "lg" }, "and interactive pieces, each labelled as drawn for this wiki"), /* @__PURE__ */ React.createElement("span", { className: "sm" }, "diagrams")))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Glossary terms"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("b", null, TERMS.length), /* @__PURE__ */ React.createElement("small", null, /* @__PURE__ */ React.createElement("span", { className: "lg" }, "plain-words notes, each saying where its definition comes from"), /* @__PURE__ */ React.createElement("span", { className: "sm" }, "notes")))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Linked mentions"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("b", null, "248"), /* @__PURE__ */ React.createElement("small", null, /* @__PURE__ */ React.createElement("span", { className: "lg" }, "dotted words in the text that open those notes"), /* @__PURE__ */ React.createElement("span", { className: "sm" }, "mentions"))))))), /* @__PURE__ */ React.createElement("div", { className: "mx-cover" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Image, { src: FIGS.cover.src, alt: FIGS.cover.alt, ratio: "1400/779", fit: "cover" }))), /* @__PURE__ */ React.createElement("p", { className: "mx-ccap" }, "The article\u2019s own animated header, kept here as a still."), /* @__PURE__ */ React.createElement("section", { className: "mx-read", "aria-labelledby": "mx-read-h" }, /* @__PURE__ */ React.createElement("h2", { id: "mx-read-h" }, "How to read this"), /* @__PURE__ */ React.createElement("p", null, "Dotted words, like ", /* @__PURE__ */ React.createElement(Term, { id: "harness" }, "harness"), ", open a plain-words note: hover, tap or press Enter. Small ", /* @__PURE__ */ React.createElement("b", null, "[n]"), " marks jump to the source used. Captions say whether a picture is the article\u2019s own or drawn for this wiki.")));
+}
 function App() {
-  return /* @__PURE__ */ React.createElement("div", { className: "fm", "data-grok-keep-colors": "" }, /* @__PURE__ */ React.createElement("style", null, CSS), /* @__PURE__ */ React.createElement("a", { className: "fm-skip", href: "#big-idea", onClick: onJump("big-idea") }, "Skip to content"), /* @__PURE__ */ React.createElement("div", { className: "fm-wrap" }, /* @__PURE__ */ React.createElement("header", { className: "fm-hero" }, /* @__PURE__ */ React.createElement("p", { className: "fm-kick" }, /* @__PURE__ */ React.createElement("b", null, "Deep learning wiki"), " \xB7 Replit Engineering \xB7 Harness design"), /* @__PURE__ */ React.createElement("h1", null, "Free the models"), /* @__PURE__ */ React.createElement("p", { className: "fm-lede" }, "Why Replit stopped letting a router or a rigid harness choose for the AI, and let its strongest model decide how hard to think, when to hand off, and to whom."), /* @__PURE__ */ React.createElement("div", { className: "fm-cover" }, /* @__PURE__ */ React.createElement("div", { style: { aspectRatio: "1400 / 779" } }, /* @__PURE__ */ React.createElement(Image, { src: FIGS.cover.src, alt: FIGS.cover.alt, ratio: "1400/779", fit: "cover" }))), /* @__PURE__ */ React.createElement("div", { className: "fm-credit" }, /* @__PURE__ */ React.createElement("span", null, "Based on ", /* @__PURE__ */ React.createElement("strong", null, "\u201CFree the models: Harness design at the frontier\u201D")), /* @__PURE__ */ React.createElement("span", null, "By Daniel Furman, Jacky Zhao, Vaibhav Kumar, Ed Sioufi and Michele Catasta \xB7 Replit Engineering \xB7 29 September 2026"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("a", { href: ARTICLE, target: "_blank", rel: "noopener noreferrer" }, ARTICLE)), /* @__PURE__ */ React.createElement("span", null, "Plus all nine references the article cites, each opened and credited below.")), /* @__PURE__ */ React.createElement("div", { className: "fm-pair" }, /* @__PURE__ */ React.createElement("a", { className: "fm-btnlink is-acc", href: OTHER_URL, target: "_blank", rel: "noopener noreferrer" }, "Short on time? Read the 12-minute lite version \u2192")), /* @__PURE__ */ React.createElement("nav", { "aria-label": "Chapters" }, /* @__PURE__ */ React.createElement("ol", { className: "fm-map" }, NAV.map((n, i) => /* @__PURE__ */ React.createElement("li", { key: n.id }, /* @__PURE__ */ React.createElement("a", { href: "#" + n.id, onClick: onJump(n.id) }, /* @__PURE__ */ React.createElement("span", null, String(i + 1).padStart(2, "0")), n.label))))), /* @__PURE__ */ React.createElement("p", { className: "fm-cap", style: { marginTop: 10 } }, "How to read this: dotted words open a plain-words note (hover, tap or press Enter). Small [n] marks jump to the source used. Captions say whether a picture is the article\u2019s own or drawn for this wiki.")), /* @__PURE__ */ React.createElement("main", null, /* @__PURE__ */ React.createElement(Chapter, { id: "big-idea", n: 1, total: NCH, title: "The big idea in one minute", next: nx(1) }, /* @__PURE__ */ React.createElement(P, null, "Most AI coding products put a model router in front of their models: rules, or a small model, that read each turn and pick which LLM should answer. Replit\u2019s team argues this has a built-in ceiling: a router will always be less capable than the model it is choosing for. So Replit Agent lets the model decide instead."), /* @__PURE__ */ React.createElement(UL, { items: [
+  return /* @__PURE__ */ React.createElement("div", { className: "fm", "data-grok-keep-colors": "" }, /* @__PURE__ */ React.createElement("style", null, CSS), /* @__PURE__ */ React.createElement("style", null, HERO_CSS), /* @__PURE__ */ React.createElement("a", { className: "fm-skip", href: "#big-idea", onClick: onJump("big-idea") }, "Skip to content"), /* @__PURE__ */ React.createElement(Masthead, null), /* @__PURE__ */ React.createElement("div", { className: "fm-wrap" }, /* @__PURE__ */ React.createElement("main", null, /* @__PURE__ */ React.createElement(Chapter, { id: "big-idea", n: 1, total: NCH, title: "The big idea in one minute", next: nx(1) }, /* @__PURE__ */ React.createElement(P, null, "Most AI coding products put a model router in front of their models: rules, or a small model, that read each turn and pick which LLM should answer. Replit\u2019s team argues this has a built-in ceiling: a router will always be less capable than the model it is choosing for. So Replit Agent lets the model decide instead."), /* @__PURE__ */ React.createElement(UL, { items: [
     "The main agent, called the core loop, picks the tier and effort of each subagent it sends out, and adjusts its own effort as the task unfolds.",
     "Given that freedom, GPT-6 Astra hands routine implementation to cheaper subagents and keeps its own tokens for the decisions that need them.",
     "On DeepSWE and Terminal-Bench, Replit Agent is Pareto-efficient against Astra on its own: no published Astra result is both cheaper and higher-scoring.",
