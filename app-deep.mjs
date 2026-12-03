@@ -165,7 +165,20 @@ function reducedMotion() {
 }
 function jumpTo(id) {
   try {
-    const el = document.getElementById(id);
+    const root = document.getElementById("root");
+    const sel = '[id="' + String(id).replace(/"/g, "") + '"]';
+    let el = root ? root.querySelector(sel) : null;
+    if (!el) {
+      const all = document.querySelectorAll(sel);
+      for (let i = all.length - 1; i >= 0; i--) {
+        const n = all[i];
+        if (n.getClientRects().length) {
+          el = n;
+          break;
+        }
+      }
+    }
+    if (!el) el = document.getElementById(id);
     if (!el) return;
     el.scrollIntoView({ block: "start" });
     if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
